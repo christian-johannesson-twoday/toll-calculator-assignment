@@ -64,6 +64,9 @@ export class TollCalculator {
 		const minute = date.getMinutes();
 		const time = hour * 60 + minute;
 
+		// Tariff table based on the specification.
+		// In a production system this could be externalized to a configurable data structure
+		// to make pricing rules easier to modify without changing code.
 		if (time < 360) return 0;
 		if (time <= 389) return 8;
 		if (time <= 419) return 13;
